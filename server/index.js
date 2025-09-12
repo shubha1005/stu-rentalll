@@ -75,7 +75,9 @@ const app = express();      // << create app BEFORE you call app.use()
 
 /**************** 4. GLOBAL MIDDLEWARE ******/
 app.use(cors());
-app.use(express.json());    // parses JSON bodies
+// app.use(express.json());    // parses JSON bodies
+app.use(express.json({ limit: "10mb" }));  
+app.use(express.urlencoded({ extended: true }));
 
 /**************** 5. ROUTES *****************/
 app.use("/api/auth", authRoutes);   // /api/auth/register  etc.
@@ -84,6 +86,8 @@ app.use("/api/auth", authRoutes);   // /api/auth/register  etc.
 app.use("/api/properties", propertyRoutes);
 
 app.use("/api/budget", budgetRoutes);
+
+app.use("/api/contracts", require("./routes/contract"));
 
 
 /**************** 6. DATABASE CONNECT + SERVER START *********/

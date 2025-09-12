@@ -1,14 +1,3 @@
-// function App() {
-//   return (
-//     <div className="flex items-center justify-center h-screen bg-gray-900">
-//       <h1 className="text-4xl font-bold text-white">
-//         Hello, TailwindCSS 🚀
-//       </h1>
-//     </div>
-//   );
-// }
-
-// export default App;
 
 
 
@@ -26,6 +15,8 @@ import HostPage from "./pages/HostPage";
 import StudentDashboard from "./pages/StudentDashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
 import BudgetPlanner from "./pages/BudgetPlanner";
+import ContractGenerator from "./pages/ContractGenerator";
+
 
 function App() {
   return (
@@ -33,10 +24,11 @@ function App() {
       <div className="p-4">
         <Routes>
           {/* Public Routes */}
-          <Route path="/" element={<HomePage />} />
+          <Route path="/" element={<StudentDashboard />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/verify/:id" element={<VerifyPage />} />
+          <Route path="contract-generator" element={<ContractGenerator />} />
 
           {/* Protected Routes */}
           <Route
